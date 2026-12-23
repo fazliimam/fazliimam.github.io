@@ -57,9 +57,10 @@
   h1 { font: 400 20px/1.5 var(--mono); margin: 0; }
   h1 b { color: var(--strong); }
   .tagline { color: var(--accent); }
-  .tagline, .tagline span { display: block; }
-  .tagline span { padding-left: 2ch; text-indent: -2ch; }
-  .tagline span::before { content: ": "; color: var(--muted); }
+  .tagline, .tagline > span { display: block; }
+  .tagline > span { padding-left: 2ch; text-indent: -2ch; }
+  .tagline .word { display: inline-block; text-indent: 0; }
+  .tagline > span::before { content: ": "; color: var(--muted); }
   .js .tagline.wait { visibility: hidden; }
   .role { margin: 2px 0 8px; color: var(--muted); }
   nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
@@ -128,8 +129,8 @@
   <main>
     <!-- BIO -->
     <p>I'm an Applied Research Engineer at a stealth startup, so this sentence has to stay mysterious for now. Before that I was at <a href="https://mbzuai.ac.ae/">MBZUAI</a>, where I did my master's in machine learning with <a href="https://hishamcholakkal.com/">Hisham Cholakkal</a>, then worked in <a href="https://afaji.github.io/">Alham Fikri Aji</a>'s lab and, later, <a href="https://utkarshmall.com/">Utkarsh Mall</a>'s. I worked on computer vision for science and multimodal models, and built benchmarks to find out what those models can't do.</p>
-    <p>Now I'm moving into physical AI, where models like these get bodies and get to do a lotta cool stuff. I'm very excited, and fairly sure I've signed up for a PhD without the PhD.</p>
-    <p>Off the clock, I'm usually at the gym or out on a walk, photographing the sunset in the evening and the moon at night. The hours that used to go to films now go to Substack. In 2025 I took my first solo trip and it turned out to be decent company, so I'd like to do a lot more of that too.</p>
+    <p>Now I'm moving into physical AI, where models like these get bodies and get to do a lotta cool stuff. I'm very excited, and quite certain that I've signed up for a PhD without the PhD.</p>
+    <p>Off the clock, I'm usually at the gym or out on a walk, photographing the sunset in the evening and the moon at night. The hours that used to go to films now go to Substack. In 2025 I took my first solo trip, and I turned out to be decent company, so I'd like to do a lot more of that too.</p>
 
     <ul class="links">
       <li><a href="mailto:fazliimaam@gmail.com">email</a></li>
@@ -255,14 +256,30 @@
   btn.onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} label(); };
   label();
 
-  /* the three lines start out of order, then slide into place, once */
+  /* the words under the name start scrambled, then glide into the right order, once */
   const line = $("tagline");
   const sortTagline = () => {
     line.classList.remove("wait");
     if (still || !line.animate) return;
-    const rows = [...line.children], tops = rows.map((s) => s.offsetTop);
-    const from = [2, 0, 1]; // the slot each line starts in
-    rows.forEach((s, i) => s.animate([{ transform: `translateY(${tops[from[i]] - tops[i]}px)` }, { transform: "none" }], { duration: 650, delay: 700 + i * 110, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" }));
+    const rows = [...line.children];
+    const split = rows.map((row) => row.textContent.trim().split(/\s+/).map((w) => { const s = document.createElement("span"); s.className = "word"; s.textContent = w; return s; }));
+    const words = split.flat();
+    const lay = (list) => { let n = 0; rows.forEach((row, r) => row.replaceChildren(...split[r].flatMap((_, i) => i ? [" ", list[n++]] : [list[n++]]))); };
+    const spots = () => words.map((s) => s.getBoundingClientRect());
+    lay(words);
+    const home = spots(), height = line.offsetHeight;
+    let mixed, tries = 0;
+    do {
+      mixed = [...words];
+      for (let i = mixed.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mixed[i], mixed[j]] = [mixed[j], mixed[i]]; }
+      lay(mixed);
+    } while (++tries < 200 && (mixed.some((s, i) => s === words[i]) || line.offsetHeight > height));
+    const away = spots();
+    lay(words);
+    words.forEach((s, i) => {
+      const from = `translate(${away[i].left - home[i].left}px, ${away[i].top - home[i].top}px)`;
+      s.animate([{ transform: from }, { transform: "none" }], { duration: 650, delay: 700 + i * 90, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" });
+    });
   };
   Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 1200))]).then(sortTagline);
 
