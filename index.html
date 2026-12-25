@@ -266,11 +266,12 @@
 
 </div>
 
-<!-- PHOTOS: nothing to edit. Every image in the repo's "astro-images" folder shows up here, in name order.
-     A descriptive name becomes the caption: moon-over-the-mangroves.jpg -> "moon over the mangroves". -->
+<!-- PHOTOS: nothing to edit. Every photo in the repo's "images" folder whose name starts with IMG and a number
+     shows up here, in number order (IMG_4937.jpg). Logos and figures in that folder are left out.
+     Words after the number become a caption: IMG_4937-moon-over-the-mangroves.jpg -> "moon over the mangroves". -->
 <div class="gallery">
   <h1>Photos</h1>
-  <p id="note">Sunsets in the evening, the moon at night. By <a href="#">Fazli Imam</a>.</p>
+  <p id="note">Sunsets in the evening, the moon at night, all in Masdar City, UAE. By <a href="#">Fazli Imam</a>.</p>
   <div class="shots" id="shots"></div>
 </div>
 
@@ -318,24 +319,24 @@
     const box = document.getElementById("shots"), note = document.getElementById("note");
     const say = (html) => { const p = document.createElement("p"); p.innerHTML = html; note.after(p); };
     try {
-      const res = await fetch("https://api.github.com/repos/fazliimam/fazliimam.github.io/contents/astro-images");
+      const res = await fetch("https://api.github.com/repos/fazliimam/fazliimam.github.io/contents/images");
       if (!res.ok && res.status !== 404) throw new Error(res.status);
       const files = res.ok ? await res.json() : [];
-      const pics = files.filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const pics = files.filter((f) => /^img[-_ ]?\d+.*\.(jpe?g|png|webp|avif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
       if (!pics.length) return say("The first photos are on their way.");
       for (const f of pics) {
-        const name = f.name.replace(/\.\w+$/, "").replace(/[-_]+/g, " ").trim();
-        const camera = /^(img|dsc|pxl|dji|mvimg|whatsapp|screenshot|image|photo)\b|^[\d\s().]*$/i.test(name); // camera file names make poor captions
-        const caption = camera ? "" : name.replace(/^\d+\s+/, "");
+        const words = f.name.replace(/\.\w+$/, "").replace(/^img[-_ ]?\d+/i, "").replace(/[-_]+/g, " ").trim();
+        const caption = /[a-z]{3}/i.test(words) ? words : "";
         const fig = document.createElement("figure"), a = document.createElement("a"), img = document.createElement("img");
-        a.href = img.src = "astro-images/" + encodeURIComponent(f.name);
-        img.loading = "lazy"; img.alt = caption || "Photo by Fazli Imam";
+        a.href = img.src = "images/" + encodeURIComponent(f.name);
+        img.loading = "lazy"; img.alt = caption || "Photo by Fazli Imam, taken in Masdar City, UAE";
+        img.onerror = () => fig.remove(); // skip a file the browser cannot open
         a.append(img); fig.append(a);
         if (caption) { const c = document.createElement("figcaption"); c.textContent = caption; fig.append(c); }
         box.append(fig);
       }
     } catch (e) {
-      say('The photos could not load. Refresh to try again, or see them <a href="https://github.com/fazliimam/fazliimam.github.io/tree/master/astro-images">on GitHub</a>.');
+      say('The photos could not load. Refresh to try again, or see them <a href="https://github.com/fazliimam/fazliimam.github.io/tree/master/images">on GitHub</a>.');
     }
   };
   const route = () => {
