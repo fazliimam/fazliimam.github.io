@@ -14,13 +14,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='17' height='14' rx='2' fill='%23e08a4f'/%3E%3Crect x='12' y='5' width='17' height='14' rx='2' fill='%231c6654'/%3E%3C/svg%3E">
 <script>
   document.documentElement.classList.add("js");
+  if (location.hash === "#photos") document.documentElement.classList.add("show-photos");
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.1/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.1/latin-400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.1/latin-700.css">
 <style>
-  /* Colours are taken from the photo: mangrove green and evening grey. */
+  /* Colors are taken from the photo: mangrove green and evening grey. */
   :root {
     color-scheme: light;
     --bg: #edf1ee; --ink: #22302b; --strong: #0c1713; --muted: #5a6b64; --line: #cbd6cf;
@@ -72,6 +72,10 @@
   .theme { margin-left: auto; color: var(--muted); }
   .theme:hover { color: var(--accent); }
 
+  .labs { margin: 0 0 14px; padding-left: 3ch; }
+  .labs li { margin-bottom: 8px; }
+  .labs li::marker { content: "–  "; color: var(--accent); }
+
   .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; }
 
   /* sections */
@@ -93,8 +97,20 @@
 
   footer { margin-top: 60px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 
+  /* photo gallery: the same file, opened as index.html#photos */
+  .gallery { display: none; max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+  .show-photos .gallery { display: block; }
+  .show-photos #home { display: none; }
+  .gallery h1 { font-weight: 700; color: var(--strong); min-height: 0; }
+  .gallery p { margin: 0 0 28px; color: var(--muted); }
+  .shots { columns: 3 280px; column-gap: 14px; }
+  .shots figure { margin: 0 0 14px; break-inside: avoid; }
+  .shots a { display: block; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 3px; background: var(--line); }
+  .shots figcaption { font-size: 12.5px; color: var(--muted); padding-top: 4px; }
+
   @media (max-width: 600px) {
-    .page { padding: 32px 18px 48px; }
+    .page, .gallery { padding: 32px 18px 48px; }
     .top { grid-template-columns: 120px 1fr; gap: 18px; }
     .top > img { width: 100%; }
     h1 { font-size: 17px; }
@@ -104,7 +120,7 @@
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" id="home">
 
   <header class="top">
     <!-- Photo: embedded so the page is one file. To change it, use src="images/your-photo.jpg" (a 3:4 portrait works best). -->
@@ -128,9 +144,14 @@
 
   <main>
     <!-- BIO -->
-    <p>I'm an Applied Research Engineer at a stealth startup, so this sentence has to stay mysterious for now. Before that I was at <a href="https://mbzuai.ac.ae/">MBZUAI</a>, where I did my master's in machine learning with <a href="https://hishamcholakkal.com/">Hisham Cholakkal</a>, then worked in <a href="https://afaji.github.io/">Alham Fikri Aji</a>'s lab and, later, <a href="https://utkarshmall.com/">Utkarsh Mall</a>'s. I worked on computer vision for science and multimodal models, and built benchmarks to find out what those models can't do.</p>
+    <p>I'm an Applied Research Engineer at a stealth startup, so this sentence has to stay mysterious for now. Before that I was at <a href="https://mbzuai.ac.ae/">MBZUAI</a>, where I worked with:</p>
+    <ul class="labs">
+      <li><a href="https://hishamcholakkal.com/">Dr. Hisham Cholakkal</a> (MSc thesis): <a href="https://dclibrary.mbzuai.ac.ae/mletd/42/">label-free adaptation of CLIP for remote sensing</a> scene classification, using parameter-efficient prompt tuning with weak and self-supervision.</li>
+      <li><a href="https://afaji.github.io/">Dr. Alham Fikri Aji</a>: benchmarking vision-language models on temporal reasoning (<a href="https://arxiv.org/abs/2501.10674">TemporalVQA</a>) and on multilingual, culturally diverse visual question answering (<a href="https://arxiv.org/abs/2406.05967">CVQA</a>).</li>
+      <li><a href="https://utkarshmall.com/">Dr. Utkarsh Mall</a>: computer vision for science, with data-centric, parameter-efficient learning for remote sensing under weak and semi-supervision, and regional prediction from satellite embeddings.</li>
+    </ul>
     <p>Now I'm moving into physical AI, where models like these get bodies and get to do a lotta cool stuff. I'm very excited, and quite certain that I've signed up for a PhD without the PhD.</p>
-    <p>Off the clock, I'm usually at the gym or out on a walk, photographing the sunset in the evening and the moon at night. The hours that used to go to films now go to Substack. In 2025 I took my first solo trip, and I turned out to be decent company, so I'd like to do a lot more of that too.</p>
+    <p>Off the clock, I'm usually at the gym or out on a walk, photographing <a href="#photos" target="_blank" rel="noopener">the sunset in the evening and the moon at night</a>. I also found <a href="https://tuduni.com/moon-sky" target="_blank" rel="noopener">this cool website</a> that shows where the moon is in the sky, right from where you're standing. The hours that used to go to films now go to Substack. In 2025 I took my first solo trip, and I turned out to be decent company, so I'd like to do a lot more of that too.</p>
 
     <ul class="links">
       <li><a href="mailto:fazliimaam@gmail.com">email</a></li>
@@ -144,10 +165,11 @@
       <h2>news</h2>
       <ul class="rows">
         <li><time datetime="2026-12">Dec 2026</time><span>Joined a stealth startup as an Applied Research Engineer (more details soon)</span></li>
-        <li><time datetime="2026-07">Jul 2026</time><span>Our shared task on everyday cultural knowledge, <a href="https://aclanthology.org/2026.semeval-1.455/">SemEval-2026 Task 7</a>, is published</span></li>
-        <li><time datetime="2025-10">Oct 2025</time><span>Joined <a href="https://utkarshmall.com/">Utkarsh Mall</a>'s lab at MBZUAI as an AI Research Engineer</span></li>
+        <li><time datetime="2026-07">Jul 2026</time><span>Published <a href="https://aclanthology.org/2026.semeval-1.455/">SemEval-2026 Task 7</a>, our shared task on everyday knowledge across languages and cultures</span></li>
+        <li><time datetime="2025-11">Nov 2025</time><span>Presented our paper on <a href="https://arxiv.org/abs/2411.19346">label-free CLIP adaptation</a> at BMVC 2025</span></li>
+        <li><time datetime="2025-10">Oct 2025</time><span>Joined <a href="https://utkarshmall.com/">Dr. Utkarsh Mall</a>'s lab at MBZUAI as an AI Research Engineer</span></li>
         <li><time datetime="2025-07">Jul 2025</time><span>Two papers at ACL 2025: <a href="https://aclanthology.org/2025.findings-acl.835/">Statement-Tuning</a> (Findings) and <a href="https://arxiv.org/abs/2503.07920">SEA-VL</a></span></li>
-        <li><time datetime="2024-08">Aug 2024</time><span>Joined <a href="https://afaji.github.io/">Alham Fikri Aji</a>'s lab at MBZUAI as an AI Research Assistant</span></li>
+        <li><time datetime="2024-08">Aug 2024</time><span>Joined <a href="https://afaji.github.io/">Dr. Alham Fikri Aji</a>'s lab at MBZUAI as an AI Research Assistant</span></li>
         <li><time datetime="2024-07">Jul 2024</time><span>The team our lab mentored won <a href="https://www.linkedin.com/posts/afaji_very-proud-of-my-mbzuai-undergraduate-research-activity-7213053027732094976-1GYc">Best Team</a> at MBZUAI's <a href="https://mbzuai.ac.ae/ugrip/">undergraduate research internship program</a></span></li>
         <li><time datetime="2024-06">Jun 2024</time><span>Graduated from MBZUAI with an MSc in Machine Learning</span></li>
       </ul>
@@ -162,7 +184,7 @@
           <div>
             <h3><a href="https://aclanthology.org/2026.semeval-1.455/">SemEval-2026 Task 7: Everyday Knowledge Across Diverse Languages and Cultures</a></h3>
             <p class="by">Nedjma Ousidhoum, Junho Myung, …, <b>Mohamed Fazli Imam</b>, …, Alice Oh, Jose Camacho-Collados</p>
-            <p>A shared task on how well language models handle everyday knowledge in more than 30 language and culture pairs.</p>
+            <p>A shared task on how well language models handle everyday knowledge in more than 30 language–culture pairs.</p>
             <p class="out"><a href="https://arxiv.org/abs/2605.02601">arXiv</a><a href="https://github.com/BLEnD-SemEval2026/SemEval-2026-Task-7">data</a></p>
           </div>
         </li>
@@ -171,7 +193,7 @@
           <div>
             <h3><a href="https://arxiv.org/abs/2411.19346">CLIP meets DINO for Tuning Zero-Shot Classifier using Unlabeled Image Collections</a></h3>
             <p class="by"><b>Mohamed Fazli Imam</b>, Rufael Fedaku Marew, Jameel Hassan, Mustansar Fiaz, Alham Fikri Aji, Hisham Cholakkal</p>
-            <p>Prompt tuning without labels: DINO's visual features and an LLM's descriptions improve CLIP on unlabelled images.</p>
+            <p>Prompt tuning without labels: DINO's visual features and an LLM's descriptions improve CLIP on unlabeled images.</p>
             <p class="out"><a href="https://arxiv.org/abs/2411.19346">arXiv</a><a href="https://github.com/fazlicodes/NoLA">code</a></p>
           </div>
         </li>
@@ -189,6 +211,7 @@
           <div>
             <h3><a href="https://arxiv.org/abs/2503.07920">Crowdsource, Crawl, or Generate? Creating SEA-VL, a Multicultural Vision-Language Dataset for Southeast Asia</a></h3>
             <p class="by">Samuel Cahyawijaya, Holy Lovenia, Joel Ruben Antony Moniz, …, <b>Mohamed Fazli Imam</b>, …, Börje F. Karlsson, Peerat Limkonchotiwat</p>
+            <p>An open-source effort that gathered 1.28M culturally relevant images for Southeast Asian languages.</p>
             <p class="out"><a href="https://arxiv.org/abs/2503.07920">arXiv</a></p>
           </div>
         </li>
@@ -205,7 +228,7 @@
           <span><span class="venue">NeurIPS D&amp;B</span> 2024</span>
           <div>
             <h3><a href="https://arxiv.org/abs/2406.05967">CVQA: Culturally-diverse Multilingual Visual Question Answering Benchmark</a></h3>
-            <p class="by">David Romero, Chenyang Lyu, Haryo Akbarianto Wibowo, …, <b>Mohamed Fazli Imam</b>, …, Thamar Solorio, Alham Fikri Aji</p>
+            <p class="by">David Romero, Chenyang Lyu, Haryo Akbarianto Wibowo, …, <b>Mohamed Fazli Mohamed Imam</b>, …, Thamar Solorio, Alham Fikri Aji</p>
             <p>Visual questions written with native speakers and cultural experts, across 30 countries and 31 languages.</p>
             <p class="out"><a href="https://arxiv.org/abs/2406.05967">arXiv</a><a href="https://cvqa-benchmark.org/">project page</a></p>
           </div>
@@ -235,12 +258,20 @@
     <section id="education">
       <h2>education</h2>
       <ul class="rows">
-        <li><span>2022 – 2024</span><span>MSc in Machine Learning, MBZUAI<br><span class="sub">Thesis: <a href="https://dclibrary.mbzuai.ac.ae/mletd/42/">label-free adaptation of CLIP for remote sensing</a></span></span></li>
+        <li><span>2022 – 2024</span><span>MSc in Machine Learning, MBZUAI<br><span class="sub">Thesis: <a href="https://dclibrary.mbzuai.ac.ae/mletd/42/">Auto-Labelled Prompting for Remote Sensing Scene Classification</a></span></span></li>
         <li><span>2016 – 2020</span><span>BSc (Hons) in Information Technology, Data Science, SLIIT<br><span class="sub">Malabe, Sri Lanka</span></span></li>
       </ul>
     </section>
   </main>
 
+</div>
+
+<!-- PHOTOS: nothing to edit. Every image in the repo's "astro-images" folder shows up here, in name order.
+     A descriptive name becomes the caption: moon-over-the-mangroves.jpg -> "moon over the mangroves". -->
+<div class="gallery">
+  <h1>Photos</h1>
+  <p id="note">Sunsets in the evening, the moon at night. By <a href="#">Fazli Imam</a>.</p>
+  <div class="shots" id="shots"></div>
 </div>
 
 <script>
@@ -278,6 +309,43 @@
   };
   typeLoop();
   line.classList.remove("wait");
+
+  /* photo gallery */
+  let loaded = false;
+  const loadPhotos = async () => {
+    if (loaded) return;
+    loaded = true;
+    const box = document.getElementById("shots"), note = document.getElementById("note");
+    const say = (html) => { const p = document.createElement("p"); p.innerHTML = html; note.after(p); };
+    try {
+      const res = await fetch("https://api.github.com/repos/fazliimam/fazliimam.github.io/contents/astro-images");
+      if (!res.ok && res.status !== 404) throw new Error(res.status);
+      const files = res.ok ? await res.json() : [];
+      const pics = files.filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      if (!pics.length) return say("The first photos are on their way.");
+      for (const f of pics) {
+        const name = f.name.replace(/\.\w+$/, "").replace(/[-_]+/g, " ").trim();
+        const camera = /^(img|dsc|pxl|dji|mvimg|whatsapp|screenshot|image|photo)\b|^[\d\s().]*$/i.test(name); // camera file names make poor captions
+        const caption = camera ? "" : name.replace(/^\d+\s+/, "");
+        const fig = document.createElement("figure"), a = document.createElement("a"), img = document.createElement("img");
+        a.href = img.src = "astro-images/" + encodeURIComponent(f.name);
+        img.loading = "lazy"; img.alt = caption || "Photo by Fazli Imam";
+        a.append(img); fig.append(a);
+        if (caption) { const c = document.createElement("figcaption"); c.textContent = caption; fig.append(c); }
+        box.append(fig);
+      }
+    } catch (e) {
+      say('The photos could not load. Refresh to try again, or see them <a href="https://github.com/fazliimam/fazliimam.github.io/tree/master/astro-images">on GitHub</a>.');
+    }
+  };
+  const route = () => {
+    const on = location.hash === "#photos";
+    root.classList.toggle("show-photos", on);
+    document.title = on ? "Photos by Fazli Imam" : "Fazli Imam";
+    if (on) loadPhotos();
+  };
+  addEventListener("hashchange", route);
+  route();
 })();
 </script>
 
