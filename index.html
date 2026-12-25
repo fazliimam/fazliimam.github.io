@@ -266,13 +266,21 @@
 
 </div>
 
-<!-- PHOTOS: nothing to edit. Every photo in the repo's "images" folder whose name starts with IMG and a number
-     shows up here, in number order (IMG_4937.jpg). Logos and figures in that folder are left out.
-     Words after the number become a caption: IMG_4937-moon-over-the-mangroves.jpg -> "moon over the mangroves". -->
+<!-- PHOTOS: to add one, put the file in "images" and copy a <figure> line below. To remove one, delete its line.
+     For a caption, add <figcaption>your words</figcaption> just before </figure>. -->
 <div class="gallery">
   <h1>Photos</h1>
   <p id="note">Sunsets in the evening, the moon at night, all in Masdar City, UAE. By <a href="#">Fazli Imam</a>.</p>
-  <div class="shots" id="shots"></div>
+  <div class="shots">
+    <figure><a href="images/IMG_0478.jpg"><img src="images/IMG_0478.jpg" width="1500" height="2000" loading="lazy" alt="The moon, small and high over lit buildings at night"></a></figure>
+    <figure><a href="images/IMG_4608.jpg"><img src="images/IMG_4608.jpg" width="1500" height="2000" loading="lazy" alt="Crescent moon low in a deep blue evening sky, with a few stars"></a></figure>
+    <figure><a href="images/IMG_4937.jpg"><img src="images/IMG_4937.jpg" width="1500" height="2000" loading="lazy" alt="Thin crescent moon in a pink-grey sky above a phone mast"></a></figure>
+    <figure><a href="images/IMG_5492.jpg"><img src="images/IMG_5492.jpg" width="1500" height="2000" loading="lazy" alt="Red sun setting at the end of a road, with a cyclist in front"></a></figure>
+    <figure><a href="images/IMG_5582.jpg"><img src="images/IMG_5582.jpg" width="1500" height="2000" loading="lazy" alt="Red sun setting behind tower cranes in a pink sky"></a></figure>
+    <figure><a href="images/IMG_5638.jpg"><img src="images/IMG_5638.jpg" width="1125" height="2000" loading="lazy" alt="Orange sunset behind the silhouettes of tower cranes"></a></figure>
+    <figure><a href="images/IMG_5694.jpg"><img src="images/IMG_5694.jpg" width="1500" height="2000" loading="lazy" alt="Half moon glowing through haze above a building at night"></a></figure>
+    <figure><a href="images/IMG_5786.jpg"><img src="images/IMG_5786.jpg" width="1500" height="2000" loading="lazy" alt="The moon in a blue evening sky above a tree"></a></figure>
+  </div>
 </div>
 
 <script>
@@ -311,39 +319,11 @@
   typeLoop();
   line.classList.remove("wait");
 
-  /* photo gallery */
-  let loaded = false;
-  const loadPhotos = async () => {
-    if (loaded) return;
-    loaded = true;
-    const box = document.getElementById("shots"), note = document.getElementById("note");
-    const say = (html) => { const p = document.createElement("p"); p.innerHTML = html; note.after(p); };
-    try {
-      const res = await fetch("https://api.github.com/repos/fazliimam/fazliimam.github.io/contents/images");
-      if (!res.ok && res.status !== 404) throw new Error(res.status);
-      const files = res.ok ? await res.json() : [];
-      const pics = files.filter((f) => /^img[-_ ]?\d+.*\.(jpe?g|png|webp|avif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-      if (!pics.length) return say("The first photos are on their way.");
-      for (const f of pics) {
-        const words = f.name.replace(/\.\w+$/, "").replace(/^img[-_ ]?\d+/i, "").replace(/[-_]+/g, " ").trim();
-        const caption = /[a-z]{3}/i.test(words) ? words : "";
-        const fig = document.createElement("figure"), a = document.createElement("a"), img = document.createElement("img");
-        a.href = img.src = "images/" + encodeURIComponent(f.name);
-        img.loading = "lazy"; img.alt = caption || "Photo by Fazli Imam, taken in Masdar City, UAE";
-        img.onerror = () => fig.remove(); // skip a file the browser cannot open
-        a.append(img); fig.append(a);
-        if (caption) { const c = document.createElement("figcaption"); c.textContent = caption; fig.append(c); }
-        box.append(fig);
-      }
-    } catch (e) {
-      say('The photos could not load. Refresh to try again, or see them <a href="https://github.com/fazliimam/fazliimam.github.io/tree/master/images">on GitHub</a>.');
-    }
-  };
+  /* photo gallery: shown at index.html#photos */
   const route = () => {
     const on = location.hash === "#photos";
     root.classList.toggle("show-photos", on);
     document.title = on ? "Photos by Fazli Imam" : "Fazli Imam";
-    if (on) loadPhotos();
   };
   addEventListener("hashchange", route);
   route();
